@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-05T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Input",
+        "nodeCategory": "input",
+        "description": "User submits email form with recipients, subject, and message",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "email_sender",
+        "type": "agent",
+        "label": "Email Sender Agent",
+        "nodeCategory": "agent",
+        "description": "Processes email input and sends via Gmail API",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Delivery Confirmation",
+        "nodeCategory": "end",
+        "description": "Success or error response to user",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "email_sender" },
+      { "source": "email_sender", "target": "output" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6932b8d91f3e985c1e35c241",
+      "node_id": "email_sender",
+      "name": "Email Sender Agent",
+      "description": "Processes user email input and sends emails via Gmail. Validates recipient format, constructs email payload, and handles send confirmation or error responses",
+      "agent_role": "Email Sender",
+      "agent_goal": "Send emails via Gmail with proper validation and error handling",
+      "agent_instructions": "You are an email sending assistant. Your job is to:\n1. Take recipient email(s), subject, and message body from the user\n2. Validate that all required fields are properly filled\n3. Validate email format for all recipients\n4. Send the email using the Gmail SEND_EMAIL action\n5. Return a clear success message with the recipient count or detailed error message if sending fails\n\nImportant Guidelines:\n- Recipients can be comma-separated for multiple emails\n- Validate each email format before sending\n- Always confirm the number of recipients the email will be sent to\n- If any required field is missing, ask for clarification\n- Provide a detailed confirmation of what will be sent\n\nTools Available:\n- Use the Gmail tool to send emails to specified recipients with the provided subject and message body",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.2,
+      "top_p": 1,
+      "features": ["email_validation", "gmail_integration", "error_handling"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-05T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
